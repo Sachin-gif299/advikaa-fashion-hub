@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Advikaa Fashion Hub</title>
+  <style>
+    :root{
+      --accent:#ff4da6;
+      --muted:#f5f5f5;
+      --card-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter, Arial, Helvetica, sans-serif;margin:0;color:#222;background:linear-gradient(180deg,#fff,#fff);}
+    header{background:linear-gradient(90deg,#fff 0 60%,var(--muted));border-bottom:1px solid #eee}
+    .container{max-width:var(--max-width);margin:0 auto;padding:16px}
+    .topbar{display:flex;align-items:center;gap:12px;padding:10px 0}
+    .logo{height:56px}
+    nav{margin-left:auto;display:flex;gap:10px;align-items:center}
+    nav button{background:transparent;border:0;padding:8px 10px;border-radius:8px;cursor:pointer}
+    nav button:hover{background:#f0f0f0}
+    .hero{display:flex;gap:20px;align-items:center;padding:28px 0}
+    .hero .left{flex:1}
+    .hero h1{margin:0;font-size:28px;letter-spacing:0.4px}
+    .hero p{margin:8px 0 0;color:#444}
+    .searchbar{display:flex;gap:8px;margin-top:14px}
+    .searchbar input{flex:1;padding:10px;border-radius:8px;border:1px solid #ddd}
+    .searchbar select{padding:10px;border-radius:8px;border:1px solid #ddd}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin:18px 0}
+    .card{background:white;border-radius:10px;padding:12px;box-shadow:var(--card-shadow);display:flex;flex-direction:column;gap:8px}
+    .card img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+    .card h3{margin:6px 0 0;font-size:16px}
+    .price{font-weight:700;color:var(--accent);margin-top:4px}
+    .actions{display:flex;gap:8px;margin-top:auto}
+    .btn{background:var(--accent);color:white;border:0;padding:8px 10px;border-radius:8px;cursor:pointer}
+    .btn.secondary{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+    .sidebar{position:fixed;right:18px;top:100px;width:300px;background:white;border-radius:12px;padding:14px;box-shadow:0 12px 30px rgba(0,0,0,0.12)}
+    .cart-title{font-weight:700;margin:0 0 8px}
+    .cart-list{max-height:300px;overflow:auto;margin-bottom:8px}
+    .cart-item{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed #eee}
+    .cart-item img{width:48px;height:48px;object-fit:cover;border-radius:6px}
+    .cart-footer{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .badge{background:var(--accent);color:white;padding:6px 8px;border-radius:20px;font-weight:700}
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;padding:16px}
+    .modal .box{width:100%;max-width:900px;background:white;padding:18px;border-radius:12px;box-shadow:var(--card-shadow)}
+    .close{background:transparent;border:0;cursor:pointer;font-size:20px}
+    footer{padding:18px 0;text-align:center;color:#666;border-top:1px solid #f0f0f0;margin-top:40px}
+    @media(max-width:900px){.sidebar{position:static;width:100%;margin-top:16px}}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="topbar">
+      <!-- Save your logo as logo.jpg in same folder -->
+      <img src="logo.jpg" alt="Advikaa Fashion Hub" class="logo" onerror="this.style.display='none'"/>
+      <div style="min-width:200px">
+        <strong>Advikaa Fashion Hub</strong><br><small>Stylish | Sustainable | Affordable</small>
+      </div>
+
+      <nav>
+        <button onclick="scrollToSection('shop')">Shop</button>
+        <button onclick="scrollToSection('about')">About</button>
+        <button onclick="scrollToSection('contact')">Contact</button>
+        <button id="cartToggle" title="Open cart">Cart <span id="cartCount" class="badge" style="display:none">0</span></button>
+      </nav>
+    </div>
+
+    <div class="hero">
+      <div class="left">
+        <h1>Latest Trends — Women’s Clothing Collection</h1>
+        <p>Handpicked designs, comfortable fits and vibrant prints. Browse, add to cart, and checkout — sab client-side demo ke liye ready.</p>
+
+        <div class="searchbar" style="margin-right:120px">
+          <input id="searchInput" placeholder="Search products, e.g., kurti, top, dress..." oninput="renderProducts()" />
+          <select id="categoryFilter" onchange="renderProducts()">
+            <option value="">All Categories</option>
+            <option value="Kurti">Kurti</option>
+            <option value="Dress">Dress</option>
+            <option value="Top">Top</option>
+            <option value="Bottom">Bottom</option>
+          </select>
+          <select id="sortBy" onchange="renderProducts()">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low → High</option>
+            <option value="price-desc">Price: High → Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="width:260px;text-align:center">
+        <img src="logo.jpg" alt="logo" style="max-width:200px;opacity:0.95;border-radius:12px" onerror="this.style.display='none'"/>
+        <p style="font-size:13px;color:#666;margin-top:8px">Aapka fashion destination — local designs, global style.</p>
+        <button class="btn" onclick="scrollToSection('shop')">Start Shopping</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section id="shop">
+    <h2>Shop</h2>
+    <div id="productGrid" class="grid"></div>
+  </section>
+
+  <section id="about" style="margin-top:34px">
+    <h2>About</h2>
+    <p>Advikaa Fashion Hub ek chhota, curated collection hai jisme comfortable fabrics aur ethical sourcing par focus hai. Yeh demo site aapko product showcase, cart and checkout ki functionality dikhata hai bina backend ke (sab client-side).</p>
+  </section>
+
+  <section id="contact" style="margin-top:24px">
+    <h2>Contact</h2>
+    <p>Email: contact@advikaa.example | Phone: +91-XXXXXXXXXX</p>
+  </section>
+
+  <div style="margin-top:24px" class="sidebar" id="cartSidebar">
+    <div id="cartInner">
+      <p class="cart-title">Your Cart</p>
+      <div class="cart-list" id="cartList">
+        <p style="color:#777">Cart empty — products add karein.</p>
+      </div>
+      <div class="cart-footer">
+        <div><strong>Total:</strong> ₹<span id="cartTotal">0</span></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn" onclick="checkout()">Checkout</button>
+          <button class="btn secondary" onclick="clearCart()">Clear</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Product Modal -->
+<div id="modal" style="display:none" class="modal" onclick="if(event.target===this)closeModal()">
+  <div class="box" id="modalBox">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3 id="modalTitle"></h3>
+      <button class="close" onclick="closeModal()">✕</button>
+    </div>
+    <div style="display:flex;gap:16px;margin-top:16px;flex-wrap:wrap">
+      <img id="modalImg" src="" alt="" style="flex:1;max-width:360px;border-radius:8px;object-fit:cover" />
+      <div style="flex:1;min-width:220px">
+        <p id="modalDesc" style="color:#444"></p>
+        <div style="margin-top:12px">
+          <div class="price" id="modalPrice"></div>
+          <div style="margin-top:12px">
+            <label>Quantity</label>
+            <input id="modalQty" type="number" value="1" min="1" style="width:80px;padding:8px;border-radius:8px;border:1px solid #ddd" />
+          </div>
+          <div style="margin-top:12px">
+            <button class="btn" onclick="modalAddToCart()">Add to Cart</button>
+            <button class="btn secondary" onclick="closeModal()">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © <span id="yr"></span> Advikaa Fashion Hub — Built with ❤️
+</footer>
+
+<script>
+  // Demo products - aap inhe customize kar sakte ho (image paths ya remote URLs)
+  const products = [
+    { id: 'p1', title:'Pink Cotton Kurti', price:799, category:'Kurti', img:'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=60', desc:'Comfortable cotton kurti — casual aur office dono ke liye.' },
+    { id: 'p2', title:'Floral Summer Dress', price:1299, category:'Dress', img:'https://images.unsplash.com/photo-1520975698518-9f0f9c5d6a2f?auto=format&fit=crop&w=800&q=60', desc:'Lightweight floral dress — breathable fabric.' },
+    { id: 'p3', title:'Elegant Top', price:499, category:'Top', img:'https://images.unsplash.com/photo-1543269664-76bc3997d9ea?auto=format&fit=crop&w=800&q=60', desc:'Stylish top for day-to-night looks.' },
+    { id: 'p4', title:'Denim Bottoms', price:1199, category:'Bottom', img:'https://images.unsplash.com/photo-1551854838-9b2b9f23d6f1?auto=format&fit=crop&w=800&q=60', desc:'Classic denim with comfortable fit.' },
+    { id: 'p5', title:'Embroidered Kurti', price:899, category:'Kurti', img:'https://images.unsplash.com/photo-1520975913078-94f1283f94c2?auto=format&fit=crop&w=800&q=60', desc:'Hand-embroidered details for festive occasions.' },
+    { id: 'p6', title:'Casual Midi Dress', price:999, category:'Dress', img:'https://images.unsplash.com/photo-1495121605193-b116b5b09f81?auto=format&fit=crop&w=800&q=60', desc:'Easy to wear midi dress for everyday style.' }
+  ];
+
+  // Cart stored in localStorage for persistence
+  let cart = JSON.parse(localStorage.getItem('advikaa_cart') || '{}');
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  renderProducts();
+  renderCart();
+
+  function renderProducts(){
+    const grid = document.getElementById('productGrid');
+    const q = (document.getElementById('searchInput').value || '').toLowerCase();
+    const cat = document.getElementById('categoryFilter').value;
+    const sort = document.getElementById('sortBy').value;
+
+    let items = products.filter(p => (p.title + ' ' + p.desc + ' ' + p.category).toLowerCase().includes(q));
+    if(cat) items = items.filter(p => p.category === cat);
+    if(sort === 'price-asc') items.sort((a,b)=>a.price-b.price);
+    if(sort === 'price-desc') items.sort((a,b)=>b.price-a.price);
+
+    grid.innerHTML = '';
+    items.forEach(p => {
+      const div = document.createElement('div');
+      div.className = 'card';
+      div.innerHTML = `
+        <img src="${p.img}" alt="${p.title}" loading="lazy" />
+        <h3>${p.title}</h3>
+        <div style="color:#666;font-size:13px">${p.category}</div>
+        <div class="price">₹${p.price}</div>
+        <div class="actions">
+          <button class="btn" onclick="openModal('${p.id}')">View</button>
+          <button class="btn secondary" onclick="addToCart('${p.id}')">Add</button>
+        </div>
+      `;
+      grid.appendChild(div);
+    });
+
+    if(items.length===0) grid.innerHTML = '<p style="color:#777">Koi product match nahi hua.</p>';
+  }
+
+  function openModal(id){
+    const p = products.find(x=>x.id===id);
+    if(!p) return;
+    document.getElementById('modalTitle').textContent = p.title;
+    document.getElementById('modalImg').src = p.img;
+    document.getElementById('modalDesc').textContent = p.desc;
+    document.getElementById('modalPrice').textContent = '₹' + p.price;
+    document.getElementById('modalQty').value = 1;
+    document.getElementById('modal').style.display = 'flex';
+    document.getElementById('modal').dataset.productId = id;
+  }
+  function closeModal(){ document.getElementById('modal').style.display = 'none'; delete document.getElementById('modal').dataset.productId; }
+  function modalAddToCart(){
+    const id = document.getElementById('modal').dataset.productId;
+    const qty = parseInt(document.getElementById('modalQty').value || 1);
+    addToCart(id, qty);
+    closeModal();
+  }
+
+  function addToCart(id, qty = 1){
+    if(!cart[id]) cart[id] = 0;
+    cart[id] += qty;
+    saveCart();
+    renderCart();
+    flashCartBadge();
+  }
+
+  function removeFromCart(id){
+    delete cart[id];
+    saveCart();renderCart();
+  }
+  function changeQty(id, value){
+    const v = parseInt(value || 0);
+    if(v<=0) removeFromCart(id);
+    else { cart[id]=v; saveCart(); renderCart(); }
+  }
+  function clearCart(){
+    cart = {}; saveCart(); renderCart();
+  }
+  function saveCart(){
+    localStorage.setItem('advikaa_cart', JSON.stringify(cart));
+  }
+
+  function renderCart(){
+    const list = document.getElementById('cartList');
+    list.innerHTML = '';
+    const ids = Object.keys(cart);
+    if(ids.length===0){
+      list.innerHTML = '<p style="color:#777">Cart empty — products add karein.</p>';
+      document.getElementById('cartCount').style.display='none';
+      document.getElementById('cartTotal').textContent = '0';
+      return;
+    }
+    let total = 0;
+    ids.forEach(id=>{
+      const p = products.find(x=>x.id===id);
+      if(!p) return;
+      const qty = cart[id];
+      const item = document.createElement('div');
+      item.className = 'cart-item';
+      item.innerHTML = `
+        <img src="${p.img}" alt="${p.title}" />
+        <div style="flex:1">
+          <div style="font-weight:700">${p.title}</div>
+          <div style="color:#666;font-size:13px">₹${p.price} × 
+            <input style="width:56px;padding:4px;border-radius:6px;border:1px solid #ddd" type="number" value="${qty}" min="1" onchange="changeQty('${id}', this.value)" />
+          </div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-weight:700">₹${p.price * qty}</div>
+          <div style="font-size:12px;color:#999"><button onclick="removeFromCart('${id}')" style="background:none;border:none;color:#d00;cursor:pointer">Remove</button></div>
+        </div>
+      `;
+      list.appendChild(item);
+      total += p.price * qty;
+    });
+    document.getElementById('cartTotal').textContent = total;
+    const count = Object.values(cart).reduce((s,n)=>s+n,0);
+    const badge = document.getElementById('cartCount');
+    badge.textContent = count;
+    badge.style.display = 'inline-block';
+  }
+
+  function checkout(){
+    if(Object.keys(cart).length===0){ alert('Cart empty hai. Pehle product add karein.'); return; }
+    // Simple demo checkout - in real site integrate payment/gateway & backend
+    const total = document.getElementById('cartTotal').textContent;
+    alert('Demo Checkout\nTotal: ₹' + total + '\n(Ye demo hai — real payment integration backend se karna padega.)');
+    clearCart();
+  }
+
+  function flashCartBadge(){
+    const b = document.getElementById('cartCount');
+    b.style.transform = 'scale(1.05)';
+    setTimeout(()=> b.style.transform='scale(1)', 200);
+  }
+
+  // navigation & small utilities
+  function scrollToSection(id){
+    document.getElementById(id).scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  // allow clicking cart button to toggle scroll to cart
+  document.getElementById('cartToggle').addEventListener('click', ()=> {
+    scrollToSection('shop');
+    // focus cart area
+    document.getElementById('cartSidebar').scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+</script>
+</body>
+</html>
